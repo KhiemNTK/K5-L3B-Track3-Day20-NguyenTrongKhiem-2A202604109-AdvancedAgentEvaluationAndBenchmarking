@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
-from datetime import datetime
+from datetime import datetime, timezone
 from importlib import metadata
 from pathlib import Path
 
@@ -169,7 +169,66 @@ def verify_pilot(out_dir: str | Path, expected_tasks: int = 3) -> list[str]:
       * no record ended with an environment problem: status 'error' or termination_reason 'infra_error'.
     """
     # TODO(Pre-flight 3 – pilot check): implement the pilot checks listed in the docstring
-    raise NotImplementedError("TODO(Pre-flight 3 – pilot check)")
+    problems = []
+    results_file = Path(out_dir) / "results.jsonl"
+    try:
+        with results_file.open(encoding="utf-8") as fh:
+            lines = list(fh)
+    except (OSError, UnicodeError) as exc:
+        return [f"cannot read pilot results.jsonl: {exc}"]
+
+    records = []
+    for line_number, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError as exc:
+            problems.append(f"line {line_number}: invalid JSON: {exc.msg}")
+            continue
+        if not isinstance(record, dict):
+            problems.append(f"line {line_number}: record must be a JSON object")
+            continue
+        records.append(record)
+
+    task_ids = set()
+    clean_hash = fresh_db_hash()
+    for record in records:
+        task_id = record.get("task_id")
+        trial = record.get("trial", "?")
+        attempt = record.get("attempt", "?")
+        location = f"task {task_id!r}, trial {trial!r}, attempt {attempt!r}"
+
+        for field, expected_type in PILOT_REQUIRED.items():
+            value = record.get(field)
+            valid_type = (isinstance(value, expected_type)
+                          and not isinstance(value, bool))
+            if not valid_type:
+                problems.append(f"{location}: {field} has wrong or missing type")
+
+        if isinstance(task_id, str):
+            task_ids.add(task_id)
+        if record.get("status") not in ("pass", "fail", "error"):
+            problems.append(f"{location}: status must be pass, fail, or error")
+
+        for section, keys in (("agent_tokens", ("input", "cached_input", "output")),
+                              ("sim_tokens", ("input", "output"))):
+            tokens = record.get(section)
+            if not isinstance(tokens, dict):
+                continue
+            for key in keys:
+                value = tokens.get(key)
+                if not isinstance(value, int) or isinstance(value, bool):
+                    problems.append(f"{location}: {section}.{key} must be an integer")
+
+        if record.get("initial_db_hash") != clean_hash:
+            problems.append(f"{location}: initial_db_hash does not match a fresh database")
+        if record.get("status") == "error" or record.get("termination_reason") == "infra_error":
+            problems.append(f"{location}: pilot attempt ended with an environment problem")
+
+    if len(task_ids) != expected_tasks:
+        problems.append(f"expected {expected_tasks} distinct task ids, found {len(task_ids)}")
+    return problems
 
 
 def should_fallback(health_events: list[dict], spent_usd: float, budget_usd: float,
@@ -185,4 +244,28 @@ def should_fallback(health_events: list[dict], spent_usd: float, budget_usd: flo
     minutes (1 decimal) or the budget figures.
     """
     # TODO(Pre-flight 4 – fallback rule): decide whether to switch to BFCL multi-turn
-    raise NotImplementedError("TODO(Pre-flight 4 – fallback rule)")
+    ordered_events = []
+    for event in health_events:
+        timestamp = datetime.fromisoformat(event["ts"].replace("Z", "+00:00"))
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(tzinfo=timezone.utc)
+        ordered_events.append((timestamp, event["ok"]))
+
+    longest_streak = 0.0
+    failure_start = None
+    for timestamp, ok in sorted(ordered_events):
+        if ok:
+            failure_start = None
+        else:
+            if failure_start is None:
+                failure_start = timestamp
+            longest_streak = max(longest_streak, (timestamp - failure_start).total_seconds() / 60)
+
+    if spent_usd > budget_usd:
+        return True, (f"Spend ${spent_usd:.2f} exceeded the ${budget_usd:.2f} budget; "
+                      f"the longest simulator failure streak was {longest_streak:.1f} min.")
+    if longest_streak > window_min:
+        return True, (f"The simulator failure streak lasted {longest_streak:.1f} min, "
+                      f"more than the {window_min:.1f} min limit.")
+    return False, (f"The longest simulator failure streak was {longest_streak:.1f} min "
+                   f"within the {window_min:.1f} min limit.")
