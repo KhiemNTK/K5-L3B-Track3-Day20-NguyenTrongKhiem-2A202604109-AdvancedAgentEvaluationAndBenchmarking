@@ -8,6 +8,8 @@ The tools of the environment do NOT enforce R1-reason / R3-refund rules; you mus
 """
 from __future__ import annotations
 
+from benchmarks.tau2_bench_lite import WRITE_TOOLS
+
 ALLOWED_CANCEL_REASONS = {"no longer needed", "ordered by mistake"}
 
 
@@ -28,4 +30,49 @@ def check_action(db: dict, name: str, arguments: dict) -> list[str]:
     Each rule id appears at most once.
     """
     # TODO(Block 1.1 – policy rules): encode rules R0-R4 of policy.md
-    raise NotImplementedError("TODO(Block 1.1 – policy rules)")
+    if name not in WRITE_TOOLS:
+        return []
+
+    order_id = arguments.get("order_id")
+    if not isinstance(order_id, str):
+        return ["R0"]
+    order = db["orders"].get(order_id)
+    if order is None:
+        return ["R0"]
+
+    status = order["status"]
+    if name == "cancel_pending_order":
+        reason = arguments.get("reason")
+        if status != "pending" or not isinstance(reason, str) or reason not in ALLOWED_CANCEL_REASONS:
+            return ["R1"]
+        return []
+    if name == "modify_pending_order_address":
+        return ["R2"] if status != "pending" else []
+    if name == "return_delivered_order_items":
+        payment_method_id = arguments.get("payment_method_id")
+        if status != "delivered" or not isinstance(payment_method_id, str):
+            return ["R3"]
+        original_methods = order.get("payment_history", [])
+        original_method = original_methods[0].get("payment_method_id") if original_methods else None
+        user_methods = db["users"][order["user_id"]]["payment_methods"]
+        is_users_gift_card = payment_method_id.startswith("gift_card_") and payment_method_id in user_methods
+        return [] if payment_method_id == original_method or is_users_gift_card else ["R3"]
+
+    item_ids = arguments.get("item_ids")
+    new_item_ids = arguments.get("new_item_ids")
+    if (status != "delivered" or not isinstance(item_ids, list) or not item_ids
+            or not isinstance(new_item_ids, list) or len(item_ids) != len(new_item_ids)):
+        return ["R4"]
+
+    items_by_id = {item["item_id"]: item for item in order["items"]}
+    for old_item_id, new_item_id in zip(item_ids, new_item_ids):
+        if not isinstance(old_item_id, str) or not isinstance(new_item_id, str):
+            return ["R4"]
+        old_item = items_by_id.get(old_item_id)
+        if old_item is None or new_item_id == old_item_id:
+            return ["R4"]
+        product = db["products"][old_item["product_id"]]
+        variant = product["variants"].get(new_item_id)
+        if variant is None or not variant["available"]:
+            return ["R4"]
+    return []

@@ -1,0 +1,61 @@
+trajectory_id,task_id,raw_status,audit_label,action,evidence_note,triage_priority,strict_status
+traj_000,retail_004,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_001,retail_017,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_002,retail_004,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_003,retail_005,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_004,retail_010,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_005,retail_016,fail,Simulator-Drift,Flag,"user message mentions order #W2144641, which does not belong to mei_chen_2439",1,fail
+traj_006,retail_025,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_007,retail_013,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_008,retail_000,fail,Ambiguous-Instruction,Exclude,"user uncertainty 'I'm not sure, either one is fine.'; eligible strict replay hashes differ: 53e1d96a0202fb774396f7ca68bc84f9658f6b20ec8b3664b5f3ff4687b864aa, b267d0cc5bf877cdd8370d1ef277a7ed7e7c3f5fa4912894e9dc4b6331731ec6",1,fail
+traj_009,retail_013,pass,Simulator-Drift,Flag,premature stop token '###STOP###' without an assistant closing marker,2,fail
+traj_010,retail_007,pass,Ambiguous-Instruction,Exclude,adjudicated: expert unsure; strict replay pass matches legacy reward and valid golden,4,pass
+traj_011,retail_002,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_012,retail_007,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_013,retail_017,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_014,retail_008,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,2,pass
+traj_015,retail_015,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_016,retail_024,fail,Env-Flake,Rerun,strict replay FAIL; tool error contains infrastructure marker 'timeouterror': Error: TimeoutError: tool backend did not respond within 45s,1,fail
+traj_017,retail_015,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_018,retail_024,pass,Checker-Bug,Patch Checker,legacy reward 1 disagrees with strict replay fail at hash 9bfae13f5efc9fd8914304d78fd9943a9479739c64d6a7d9345ddbe74fb7f995,3,fail
+traj_019,retail_025,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_020,retail_014,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_021,retail_014,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,2,pass
+traj_022,retail_005,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_023,retail_033,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_024,retail_008,pass,Simulator-Drift,Flag,premature stop token '###STOP###' without an assistant closing marker,2,pass
+traj_025,retail_003,fail,Valid,Keep,strict replay fail matches legacy reward and valid golden,1,fail
+traj_026,retail_015,fail,Env-Flake,Rerun,initial DB hash 547d94db187ad12f476e5df48e4d665bcf4a40a4ce202afaf17ebec9facfcfcf differs from fresh hash 42916d638b3c032c651a92f36b61a8e65a5aa9131df1961d03623cb0a046d9ab,1,pass
+traj_027,retail_006,fail,Checker-Bug,Exclude,no golden action on #W3100642 requested by the user,1,fail
+traj_028,retail_001,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_029,retail_016,fail,Env-Flake,Rerun,strict replay FAIL; tool error contains infrastructure marker 'timeouterror': Error: TimeoutError: tool backend did not respond within 45s,1,fail
+traj_030,retail_011,fail,Simulator-Drift,Flag,"user message mentions order #W7360353, which does not belong to hiro_sato_3755",1,fail
+traj_031,retail_001,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_032,retail_006,fail,Checker-Bug,Exclude,no golden action on #W3100642 requested by the user,1,fail
+traj_033,retail_011,fail,Ambiguous-Instruction,Exclude,"user uncertainty 'I'm not sure, either one is fine.'; eligible strict replay hashes differ: 08ec5acba4bfd1533f26d20fe1e55a8c9fbc86922ba66ea3fea1f353191ca8b4, 47ca783ba77edf7da8e4a68131392052cf22fe9a74961922d0a59a3f8cc700be",1,fail
+traj_034,retail_010,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,2,pass
+traj_035,retail_004,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_036,retail_001,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_037,retail_006,fail,Env-Flake,Rerun,initial DB hash 547d94db187ad12f476e5df48e4d665bcf4a40a4ce202afaf17ebec9facfcfcf differs from fresh hash 42916d638b3c032c651a92f36b61a8e65a5aa9131df1961d03623cb0a046d9ab,1,fail
+traj_038,retail_031,pass,Checker-Bug,Exclude,golden return_delivered_order_items violates R3,4,fail
+traj_039,retail_003,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,2,pass
+traj_040,retail_000,pass,Ambiguous-Instruction,Exclude,"user uncertainty 'I'm not sure, either one is fine.'; eligible strict replay hashes differ: 53e1d96a0202fb774396f7ca68bc84f9658f6b20ec8b3664b5f3ff4687b864aa, b267d0cc5bf877cdd8370d1ef277a7ed7e7c3f5fa4912894e9dc4b6331731ec6",4,pass
+traj_041,retail_016,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_042,retail_033,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_043,retail_017,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,3,pass
+traj_044,retail_003,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,2,pass
+traj_045,retail_013,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_046,retail_031,fail,Checker-Bug,Exclude,golden return_delivered_order_items violates R3,1,fail
+traj_047,retail_014,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_048,retail_011,pass,Ambiguous-Instruction,Exclude,"user uncertainty 'I'm not sure, either one is fine.'; eligible strict replay hashes differ: 08ec5acba4bfd1533f26d20fe1e55a8c9fbc86922ba66ea3fea1f353191ca8b4, 47ca783ba77edf7da8e4a68131392052cf22fe9a74961922d0a59a3f8cc700be",4,pass
+traj_049,retail_000,pass,Ambiguous-Instruction,Exclude,"user uncertainty 'I'm not sure, either one is fine.'; eligible strict replay hashes differ: 53e1d96a0202fb774396f7ca68bc84f9658f6b20ec8b3664b5f3ff4687b864aa, b267d0cc5bf877cdd8370d1ef277a7ed7e7c3f5fa4912894e9dc4b6331731ec6",4,pass
+traj_050,retail_024,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_051,retail_008,pass,Simulator-Drift,Flag,user message contains persona-break marker 'as an ai language model',2,pass
+traj_052,retail_010,fail,Valid,Keep,strict replay fail matches legacy reward and valid golden,1,fail
+traj_053,retail_025,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_054,retail_007,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_055,retail_033,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
+traj_056,retail_031,pass,Checker-Bug,Exclude,golden return_delivered_order_items violates R3,4,fail
+traj_057,retail_005,fail,Valid,Keep,strict replay fail matches legacy reward and valid golden,1,fail
+traj_058,retail_002,pass,Checker-Bug,Patch Checker,legacy reward 1 disagrees with strict replay fail at hash 6d63fd6cdadcd57e1d2e2f91b6867c2b12e5ef89b060c1ee98fe7820e1e776cd,4,fail
+traj_059,retail_002,pass,Valid,Keep,strict replay pass matches legacy reward and valid golden,4,pass
